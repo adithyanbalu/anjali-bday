@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff0f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description"
+    content="A playful, interactive 27th birthday surprise website created for Dr. Anjali B by her favourite brother." />
+  <title>Happy 27th Birthday, Dr. Anjali! 🎀🦷</title>
+
+  <!-- Inline cute tooth favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M20 10c-8 0-12 7-11 16 1 9 4 17 7 25 2 5 7 5 9 0l3-9c1-3 7-3 8 0l3 9c2 5 7 5 9 0 3-8 6-16 7-25 1-9-3-16-11-16-5 0-9 3-12 3s-7-3-12-3z' fill='%23ffffff' stroke='%23e85b94' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='27' r='3' fill='%233b2440'/%3E%3Ccircle cx='39' cy='27' r='3' fill='%233b2440'/%3E%3Cpath d='M27 35q5 5 10 0' fill='none' stroke='%233b2440' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts (with graceful system fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-card">
+      <div class="loader-tooth" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="84" height="84">
+          <path
+            d="M31 18c-12 0-19 10-17 24 2 14 6 26 11 38 3 7 11 7 14 0l5-14c2-4 10-4 12 0l5 14c3 7 11 7 14 0 5-12 9-24 11-38 2-14-5-24-17-24-8 0-13 5-19 5s-11-5-19-5z"
+            fill="#fff" stroke="#e85b94" stroke-width="4.5" stroke-linejoin="round" />
+          <!-- tiny pink bow -->
+          <path d="M50 18c-8-10-16-8-15-1 1 5 8 5 15 1zm0 0c8-10 16-8 15-1-1 5-8 5-15 1z" fill="#ff8ab8"
+            stroke="#e85b94" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="50" cy="18" r="3.5" fill="#ffd166" stroke="#e85b94" stroke-width="2" />
+          <ellipse cx="32" cy="48" rx="6" ry="3.5" fill="#ffc2da" opacity="0.85" />
+          <ellipse cx="68" cy="48" rx="6" ry="3.5" fill="#ffc2da" opacity="0.85" />
+          <circle cx="38" cy="42" r="4" fill="#3b2440" />
+          <circle cx="62" cy="42" r="4" fill="#3b2440" />
+          <circle cx="39.5" cy="40.5" r="1.4" fill="#fff" />
+          <circle cx="63.5" cy="40.5" r="1.4" fill="#fff" />
+          <path d="M43 52q7 7 14 0" fill="none" stroke="#3b2440" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <p class="loader-text">Polishing Dr. Anjali's 27th Birthday...</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Reading Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div id="progressBar" class="progress-fill"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Ambient Background Elements -->
+  <div id="ambientLayer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Compact Floating Top Nav (reveals cleanly on scroll) -->
+  <header id="stickyNav" class="sticky-nav" aria-label="Section navigation">
+    <button type="button" id="navToothEgg" class="nav-brand" title="Dr. Anjali's 27th Birthday">
+      <span class="nav-brand-icon" aria-hidden="true">🦷</span>
+      <span class="nav-brand-text">Dr. Anjali • 27</span>
+    </button>
+    <nav class="nav-links">
+      <a href="#gift" data-nav="gift">Gift</a>
+      <a href="#dentist" data-nav="dentist">Clinic</a>
+      <a href="#memories" data-nav="memories">Memories</a>
+      <a href="#surprises" data-nav="surprises">Unlocks</a>
+      <a href="#game" data-nav="game">Game</a>
+      <a href="#cake" data-nav="cake">Cake</a>
+      <a href="#prescription" data-nav="prescription">Rx</a>
+    </nav>
+    <button type="button" id="navMenuBtn" class="nav-menu-btn" aria-label="Open menu" aria-expanded="false"
+      aria-controls="mobileDrawer">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" hidden>
+    <a href="#entrance">Entrance 🎀</a>
+    <a href="#gift">The Gift 🎁</a>
+    <a href="#dentist">Dental HQ 🦷</a>
+    <a href="#memories">Memory Lane 📸</a>
+    <a href="#surprises">27 Unlockables 🏅</a>
+    <a href="#game">Dental Emergency 🦷</a>
+    <a href="#cake">Birthday Cake 🎂</a>
+    <a href="#prescription">Last Prescription 💊</a>
+  </div>
+
+  <!-- Floating Music Toggle (OFF by default) -->
+  <button type="button" id="floatingMusicBtn" class="floating-music-btn" aria-pressed="false"
+    aria-label="Toggle birthday music">
+    <span class="music-icon" aria-hidden="true">🎵</span>
+    <span class="music-label">Music: OFF</span>
+    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- Back to Top Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Toast Notification (for Easter eggs & fun feedback) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- =====================================================
+         SECTION 1 — THE GRAND ENTRANCE
+    ====================================================== -->
+    <section id="entrance" class="hero section-band">
+      <div class="hero-inner container">
+        <div class="sticker-badge hero-badge float-slow">
+          ✦ Official 27th Birthday Edition • By Your Favourite Brother ✦
+        </div>
+
+        <div class="hero-tooth-stage">
+          <!-- Decorative orbit sparkles -->
+          <span class="orbit-spark s1" aria-hidden="true">✨</span>
+          <span class="orbit-spark s2" aria-hidden="true">💖</span>
+          <span class="orbit-spark s3" aria-hidden="true">🌸</span>
+          <span class="orbit-spark s4" aria-hidden="true">⭐</span>
+
+          <!-- Speech bubble for tooth Easter egg -->
+          <div id="toothBubble" class="tooth-bubble" role="status" aria-live="polite">
+            Psst... tap me! 🦷
+          </div>
+
+          <button type="button" id="heroToothBtn" class="hero-tooth-btn"
+            aria-label="Click the cute tooth character for a surprise message">
+            <svg class="hero-tooth-svg" viewBox="0 0 218 210" width="218" height="210" role="img"
+              aria-label="Cute smiling cartoon tooth wearing a pink bow">
+              <defs>
+                <linearGradient id="toothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="65%" stop-color="#FFF6FA" />
+                  <stop offset="100%" stop-color="#FFE6F0" />
+                </linearGradient>
+                <linearGradient id="bowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFB3D1" />
+                  <stop offset="100%" stop-color="#F26CA2" />
+                </linearGradient>
+                <linearGradient id="wandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D7C4FF" />
+                  <stop offset="100%" stop-color="#9B7DF2" />
+                </linearGradient>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#e85b94" flood-opacity="0.18" />
+                </filter>
+              </defs>
+
+              <!-- Floating shadow -->
+              <ellipse class="tooth-ground-shadow" cx="100" cy="194" rx="52" ry="9" fill="#d9b5cc" opacity="0.45" />
+
+              <g class="tooth-body-group" filter="url(#softGlow)">
+                <!-- Left little waving arm -->
+                <path class="tooth-arm-left" d="M40 108c-14-4-20-16-14-24 5-7 13-2 17 8" fill="#fff7fb" stroke="#e85b94"
+                  stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Right arm -->
+                <path d="M154 114c10-2 16 2 16 10 0 8-8 10-16 8" fill="#fff7fb" stroke="#e85b94" stroke-width="4.5"
+                  stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Main tooth crown & roots -->
+                <path
+                  d="M62 42c-23 0-36 18-32 45 4 28 11 50 20 75 5 14 21 15 27 1l11-26c4-9 20-9 24 0l11 26c6 14 22 13 27-1 9-25 16-47 20-75 4-27-9-45-32-45-15 0-25 10-38 10S77 42 62 42z"
+                  fill="url(#toothGrad)" stroke="#e85b94" stroke-width="5.5" stroke-linejoin="round" />
+
+                <!-- Glossy enamel shine -->
+                <path d="M51 66c-6 8-8 19-6 31" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"
+                  opacity="0.95" />
+                <circle cx="52" cy="112" r="3.5" fill="#ffffff" opacity="0.9" />
+
+                <!-- Cute satin pink bow on top -->
+                <g class="tooth-bow">
+                  <path d="M98 44c-16-22-36-18-34-1 1 11 18 11 34 1z" fill="url(#bowGrad)" stroke="#b33970"
+                    stroke-width="4" stroke-linejoin="round" />
+                  <path d="M102 44c16-22 36-18 34-1-1 11-18 11-34 1z" fill="url(#bowGrad)" stroke="#b33970"
+                    stroke-width="4" stroke-linejoin="round" />
+                  <path d="M92 48l-11 20 12-5 6 7 3-20" fill="#ff8ab8" stroke="#b33970" stroke-width="3"
+                    stroke-linejoin="round" />
+                  <path d="M108 48l11 20-12-5-6 7-3-20" fill="#ff8ab8" stroke="#b33970" stroke-width="3"
+                    stroke-linejoin="round" />
+                  <circle cx="100" cy="44" r="9" fill="#ffd166" stroke="#b33970" stroke-width="3.5" />
+                </g>
+
+                <!-- Rosy cheeks -->
+                <ellipse cx="64" cy="108" rx="12" ry="7" fill="#ffb8d4" opacity="0.75" />
+                <ellipse cx="136" cy="108" rx="12" ry="7" fill="#ffb8d4" opacity="0.75" />
+
+                <!-- Blinking eyes -->
+                <g class="tooth-eyes">
+                  <ellipse cx="77" cy="92" rx="7.5" ry="9" fill="#3b2440" />
+                  <ellipse cx="123" cy="92" rx="7.5" ry="9" fill="#3b2440" />
+                  <circle cx="80" cy="88" r="3" fill="#fff" />
+                  <circle cx="126" cy="88" r="3" fill="#fff" />
+                  <circle cx="74" cy="95" r="1.4" fill="#fff" />
+                  <circle cx="120" cy="95" r="1.4" fill="#fff" />
+                </g>
+
+                <!-- Happy wide smile -->
+                <path d="M84 108c5 12 27 12 32 0" fill="#ff8ab8" stroke="#3b2440" stroke-width="4"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M91 114c4 4 14 4 18 0" fill="none" stroke="#ffd6e6" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Tiny "27" enamel sticker badge (clear of smile) -->
+                <g transform="translate(132, 138) rotate(12)">
+                  <circle cx="0" cy="0" r="13.5" fill="#ffd166" stroke="#b33970" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12.5"
+                    font-weight="700" fill="#3b2440">27</text>
+                </g>
+
+                <!-- Little pastel wand/toothbrush held on right (visible above body) -->
+                <g class="tooth-wand" transform="translate(12, -2)">
+                  <rect x="150" y="84" width="9" height="52" rx="4.5" transform="rotate(22 154 110)"
+                    fill="url(#wandGrad)" stroke="#5c3d82" stroke-width="3" />
+                  <rect x="156" y="69" width="18" height="20" rx="5" transform="rotate(22 165 79)" fill="#fff"
+                    stroke="#5c3d82" stroke-width="3" />
+                  <line x1="159" y1="75" x2="171" y2="80" stroke="#ff8ab8" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="156" y1="81" x2="168" y2="86" stroke="#ff8ab8" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- sparkle at tip -->
+                  <path d="M174 49l3 7.5 7.5 3-7.5 3-3 7.5-3-7.5-7.5-3 7.5-3z" fill="#ffd166" stroke="#e89a2c"
+                    stroke-width="1.5" stroke-linejoin="round" />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="hero-title">
+          Hey Dr. Anjali! <span class="wiggle-emoji" aria-hidden="true">🎀</span>
+        </h1>
+        <p class="hero-subtitle">
+          Your patients aren't the only ones getting a reason to smile today!
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="openSurpriseBtn" class="btn btn-primary btn-lg">
+            OPEN YOUR BIRTHDAY SURPRISE 🎁
+          </button>
+        </div>
+
+        <p class="hero-hint">
+          <span>Tip:</span> Tap the little music button if you want birthday vibes (it stays OFF by default).
+        </p>
+      </div>
+
+      <!-- Soft scalloped wave divider -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,45 C220,90 420,0 720,42 C1020,84 1220,8 1440,42 L1440,80 L0,80 Z" fill="#fff4f9" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2 — THE INTERACTIVE GIFT
+    ====================================================== -->
+    <section id="gift" class="section-band section-blush reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">SURPRISE #1 • TAP TO UNWRAP</span>
+          <h2 class="section-title">A Very Serious Birthday Delivery</h2>
+          <p class="section-desc">Totally not bought last minute. Go ahead, tap the box!</p>
+        </div>
+
+        <div class="gift-stage">
+          <button type="button" id="giftBoxBtn" class="gift-box" aria-expanded="false" aria-controls="giftMessage"
+            aria-label="Open your birthday gift box">
+            <!-- Price tag Easter egg -->
+            <span class="gift-tag" aria-hidden="true">₹0.00</span>
+
+            <!-- Floating sparkles around gift -->
+            <span class="gift-spark gs1" aria-hidden="true">✨</span>
+            <span class="gift-spark gs2" aria-hidden="true">🎀</span>
+            <span class="gift-spark gs3" aria-hidden="true">💖</span>
+
+            <!-- Box Lid -->
+            <div class="gift-lid">
+              <div class="gift-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-band"></div>
+            </div>
+
+            <!-- Box Body -->
+            <div class="gift-body">
+              <div class="ribbon-vertical"></div>
+              <div class="ribbon-horizontal"></div>
+              <div class="gift-tap-label" id="giftTapLabel">TAP ME 🎁</div>
+            </div>
+
+            <!-- Burst glow inside -->
+            <div class="gift-glow"></div>
+          </button>
+
+          <!-- Revealed Message Card -->
+          <div id="giftMessage" class="gift-message-card" aria-live="polite" hidden>
+            <div class="level-badge">🏆 ACHIEVEMENT UNLOCKED</div>
+            <h3 class="gift-msg-title">Congratulations! You've officially unlocked Level 27!</h3>
+            <p class="gift-msg-joke">
+              New perks include: pretending to be a responsible adult, giving free dental advice nobody asked for,
+              stealing the best slice of cake, and still losing every argument to your brother.
+              <span class="tiny-note">(No refunds. No downgrades. Warranty expired at age 5.)</span>
+            </p>
+            <div class="gift-msg-actions">
+              <button type="button" id="rewrapGiftBtn" class="btn btn-soft">Wrap &amp; Pop Again 🎀</button>
+              <a href="#dentist" class="btn btn-secondary">Visit Dental HQ 🦷</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3 — THE DENTIST ZONE
+    ====================================================== -->
+    <section id="dentist" class="section-band section-lavender reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">OFFICIAL CLINIC AUDIT • DR. ANJALI B</span>
+          <h2 class="section-title">Dr. Anjali's Dental Headquarters</h2>
+          <p class="section-desc">
+            Five 100% scientifically unverified awards. Tap each certificate to inspect &amp; stamp it!
+          </p>
+        </div>
+
+        <!-- Cute clinic toolbar / stamp meter -->
+        <div class="clinic-toolbar">
+          <div class="stamp-meter">
+            <span class="stamp-meter-icon" aria-hidden="true">🏅</span>
+            <span id="stampCountText">0 / 5 Certificates Approved</span>
+            <div class="mini-progress"><span id="stampProgressFill"></span></div>
+          </div>
+          <button type="button" id="jokeDispenserBtn" class="btn btn-soft btn-sm">
+            🪥 Dispense Brotherly Dental Joke
+          </button>
+        </div>
+
+        <!-- Pop-out mini joke slip -->
+        <div id="jokeSlip" class="joke-slip" role="status" aria-live="polite" hidden>
+          <span class="joke-slip-label">CLINIC JOKE #1:</span>
+          <p id="jokeSlipText"></p>
+        </div>
+
+        <!-- 5 Funny Certificate Cards -->
+        <div id="certificatesGrid" class="certificates-grid">
+          <!-- Populated cleanly via JS so stamp & bonus text stay crisp and interactive -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 4 — OUR LITTLE MEMORY LANE (8 REAL PHOTOS)
+    ====================================================== -->
+    <section id="memories" class="section-band section-cream reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">📸 REAL PHOTOS • 0 STOCK IMAGES</span>
+          <h2 class="section-title">Our Little Memory Lane</h2>
+          <p class="section-desc">
+            From tiny hat-wearing boss energy to dentist duties and sibling road trips. Tap any Polaroid to expand!
+          </p>
+        </div>
+
+        <!-- Scrapbook Filter Pills -->
+        <div class="filter-pills" role="tablist" aria-label="Filter photo memories">
+          <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">All (14)</button>
+          <button type="button" class="filter-pill" data-filter="solo" role="tab" aria-selected="false">Solo (4)</button>
+          <button type="button" class="filter-pill" data-filter="duo" role="tab" aria-selected="false">Sibling Duo (8)</button>
+          <button type="button" class="filter-pill" data-filter="family" role="tab" aria-selected="false">Family (2)</button>
+        </div>
+        <p class="random-row"><button type="button" id="randomMemoryBtn" class="btn btn-secondary">Random memory 🎲</button></p>
+
+        <!-- Mobile gallery bar (swipe helper + view toggle) -->
+        <div class="memory-mobile-bar">
+          <span class="swipe-hint" id="swipeHint">← Swipe memories →</span>
+          <button type="button" id="galleryViewToggle" class="btn btn-soft btn-sm gallery-view-btn"
+            aria-pressed="false">
+            View All Grid ▦
+          </button>
+        </div>
+
+        <!-- Polaroid Timeline Grid / Mobile Swipe Carousel -->
+        <div id="memoryGrid" class="memory-grid is-carousel" aria-label="Memory lane photo gallery">
+          <!-- Dynamically populated from the exact 8 images in images/ -->
+        </div>
+
+        <!-- Mobile Carousel Dots -->
+        <div id="memoryDots" class="memory-dots" aria-label="Photo slide indicators"></div>
+
+        <p class="memory-footnote">
+          *Every single photo is real &amp; uncropped inside the popup viewer — because nobody deserves a cropped
+          forehead on their 27th birthday.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 5 — 27 LITTLE SURPRISES
+    ====================================================== -->
+    <section id="surprises" class="section-band section-peach reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">One for every year</span>
+          <h2 class="section-title">27 Unlockables — The Anjali Edition</h2>
+          <p class="section-desc">
+            Tap any badge, in any order. Collect all 27 for the final reward.
+          </p>
+        </div>
+
+        <div class="surprises-toolbar">
+          <div class="stamp-meter">
+            <span aria-hidden="true">💌</span>
+            <span id="surprisesCountText">0 / 27 Unlocked</span>
+            <div class="mini-progress"><span id="surprisesProgressFill"></span></div>
+          </div>
+          <div class="toolbar-btns">
+            <button type="button" id="soundBtn" class="btn btn-soft btn-sm" aria-pressed="true">🔔 Sound on</button>
+            <button type="button" id="shuffleSurprisesBtn" class="btn btn-soft btn-sm">Shuffle 🔀</button>
+            <button type="button" id="revealAllSurprisesBtn" class="btn btn-soft btn-sm">Peek All ✨</button>
+            <button type="button" id="resetSurprisesBtn" class="btn btn-soft btn-sm">Reset ↺</button>
+          </div>
+        </div>
+
+        <div id="surprisesCompleteBanner" class="complete-banner" hidden>
+          🎉 <strong>All 27 unlocked!</strong>
+          <button type="button" id="finalRewardBtn" class="btn btn-primary">Open final reward 👑</button>
+        </div>
+
+        <div id="surprisesGrid" class="unlock-grid">
+          <!-- 27 clickable flip cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 6 — DENTAL EMERGENCY MINI-GAME
+    ====================================================== -->
+    <section id="game" class="section-band section-blush reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">MINI-GAME • BIRTHDAY DENTAL CLINIC</span>
+          <h2 class="section-title">DENTAL EMERGENCY — SAVE THE SMILE! 🦷</h2>
+          <p class="section-desc">
+            Five hilarious patients just burst into your birthday clinic. Pick the best tool, treatment, or advice to
+            save every smile!
+          </p>
+        </div>
+
+        <div class="game-card de-card">
+          <!-- Top Clinic Status Bar -->
+          <div class="de-topbar">
+            <div class="de-progress-meta">
+              <span id="deCaseLabel" class="de-case-label">Patient 1 / 5</span>
+              <span id="deScorePill" class="de-score-pill">Score: 0 / 100</span>
+            </div>
+            <div class="de-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"
+              id="deProgressBar">
+              <span id="deProgressFill" class="de-progress-fill"></span>
+            </div>
+          </div>
+
+          <!-- Active Challenge Screen -->
+          <div id="deQuizView" class="de-quiz-view">
+            <div class="de-patient-stage" id="dePatientStage">
+              <div class="de-patient-avatar" id="dePatientAvatar" aria-hidden="true"></div>
+              <div class="de-patient-bubble">
+                <span class="de-patient-tag" id="dePatientTag">CASE #1</span>
+                <h3 class="de-patient-name" id="dePatientName">Loading patient...</h3>
+                <p class="de-problem-text" id="deProblemText"></p>
+              </div>
+            </div>
+
+            <div id="deOptionsGrid" class="de-options-grid" role="group" aria-label="Choose the best dental answer">
+              <!-- 4 answer cards injected dynamically by JS -->
+            </div>
+
+            <div id="deFeedbackBox" class="de-feedback-box" role="status" aria-live="polite" hidden>
+              <div class="de-feedback-head">
+                <span id="deFeedbackBadge" class="de-feedback-badge"></span>
+                <span id="deReactionText" class="de-reaction-text"></span>
+              </div>
+              <p id="deExplanationText" class="de-explanation-text"></p>
+              <button type="button" id="deNextBtn" class="btn btn-primary de-next-btn">
+                Next Patient →
+              </button>
+            </div>
+          </div>
+
+          <!-- Final Results & Superstar Certificate Screen -->
+          <div id="deResultsView" class="de-results-view" hidden>
+            <div class="de-score-hero">
+              <div class="de-score-circle">
+                <strong id="deFinalScore">100</strong>
+                <span>/ 100</span>
+              </div>
+              <p id="deSavedCount" class="de-saved-count">5 / 5 Patients Saved</p>
+              <p id="deResultMessage" class="de-result-message"></p>
+            </div>
+
+            <!-- Animated Reward Certificate -->
+            <div class="de-certificate" id="deCertificate">
+              <div class="de-cert-spark s1" aria-hidden="true">✨</div>
+              <div class="de-cert-spark s2" aria-hidden="true">🎉</div>
+              <div class="de-cert-seal" aria-hidden="true">🏅</div>
+              <span class="de-cert-eyebrow">OFFICIAL BIRTHDAY CLINIC AWARD</span>
+              <h3 class="de-cert-title">DR. ANJALI — BIRTHDAY DENTAL SUPERSTAR 🏆</h3>
+              <p class="de-cert-subtitle">
+                27 years of experience in being awesome. Officially certified by absolutely nobody.
+              </p>
+              <div class="de-cert-meta">
+                <span>Clinic Score: <strong id="deCertScore">100 / 100</strong></span>
+                <span>•</span>
+                <span>Verified with Cake 🎂</span>
+              </div>
+            </div>
+
+            <div class="de-results-actions">
+              <button type="button" id="deReplayBtn" class="btn btn-primary btn-lg">
+                Play Again 🔄
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 7 — THE BIRTHDAY CAKE (27 CANDLES)
+    ====================================================== -->
+    <div id="xRoot"></div>
+
+    <section id="cake" class="section-band section-lavender reveal">
+      <!-- Balloons float across this section when candles are blown out -->
+      <div id="balloonsLayer" class="balloons-layer" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">MAKE A WISH • ALL 27 CANDLES</span>
+          <h2 class="section-title">Happy 27th Birthday, Dr. Anjali!</h2>
+          <p class="section-desc">
+            Yes, I actually counted all 27 candles. Tap individual candles to blow them out, or hit the big button!
+          </p>
+        </div>
+
+        <div class="cake-stage">
+          <div class="cake-status-pill" id="candleStatusPill">
+            🕯️ <span id="candlesLitCount">27</span> / 27 Candles Lit
+          </div>
+
+          <!-- Interactive Cake Illustration with 27 REAL Candles -->
+          <div class="cake-wrap" aria-label="Birthday cake with 27 interactive candles">
+            <!-- Upper tier candles (12) + Lower tier candles (15) = 27 -->
+            <div class="candles-layer candles-back" id="candlesTopRow"></div>
+            <div class="candles-layer candles-front" id="candlesBottomRow"></div>
+
+            <!-- Cake Tiers -->
+            <div class="cake-tier tier-top">
+              <div class="cake-frosting frosting-pink">
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span>
+              </div>
+              <div class="tier-sprinkles"></div>
+              <div class="tier-ribbon"><span>27</span></div>
+            </div>
+
+            <div class="cake-tier tier-middle">
+              <div class="cake-frosting frosting-lavender">
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+              </div>
+              <div class="tier-pearls"></div>
+            </div>
+
+            <div class="cake-tier tier-bottom">
+              <div class="cake-frosting frosting-cream">
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                <span class="drip"></span><span class="drip"></span>
+              </div>
+              <div class="tier-berries" aria-hidden="true">
+                <span>🍓</span><span>🌸</span><span>🍓</span><span>🌸</span><span>🍓</span>
+              </div>
+            </div>
+
+            <!-- Cake Stand -->
+            <div class="cake-plate"></div>
+            <div class="cake-stand-neck"></div>
+            <div class="cake-stand-base"></div>
+          </div>
+
+          <div class="cake-controls">
+            <button type="button" id="blowCandlesBtn" class="btn btn-primary btn-lg">
+              Blow Out All 27 Candles 🌬️
+            </button>
+            <button type="button" id="cakeMusicBtn" class="btn btn-soft" aria-pressed="false">
+              🎵 Birthday Music: OFF
+            </button>
+          </div>
+
+          <div id="cakeWishCard" class="cake-wish-card" aria-live="polite" hidden>
+            <span class="wish-badge">✨ WISH SENT INTO THE UNIVERSE</span>
+            <h3>May your 27th year be extra sweet!</h3>
+            <p>
+              Zero cavities, unlimited dessert, thriving career, loud laughs, and slightly less trouble from your
+              brother.
+              <em>(Okay fine, maybe the same amount of trouble — it keeps you sharp.)</em>
+            </p>
+            <div class="wish-emoji-row" aria-hidden="true">🎈 🎂 🦷 💖 🎉</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 8 — FINAL BROTHER'S MESSAGE
+    ====================================================== -->
+    <section id="prescription" class="section-band section-cream reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">OFFICIAL DISCHARGE SUMMARY</span>
+          <h2 class="section-title">One Last Prescription... 💊</h2>
+          <p class="section-desc">Frame this. Put it on your clinic wall. (You won't.)</p>
+        </div>
+
+        <article class="rx-paper">
+          <div class="rx-perforation" aria-hidden="true"></div>
+
+          <div class="rx-header">
+            <div class="rx-doctor">
+              <div class="rx-symbol" aria-hidden="true">℞</div>
+              <div>
+                <h3>Office of the Favourite Brother</h3>
+                <p>Dept. of Cake Approvals &amp; Mild Harassment • Est. Forever</p>
+              </div>
+            </div>
+            <div class="rx-meta">
+              <div><strong>Patient:</strong> Dr. Anjali B</div>
+              <div><strong>Age:</strong> 27 (Officially)</div>
+              <div><strong>Date:</strong> Birthday Edition</div>
+            </div>
+          </div>
+
+          <div class="rx-divider"></div>
+
+          <div class="rx-body">
+            <p class="rx-salutation">Dear Dr. Anjali,</p>
+            <p>Your prescription for turning 27:</p>
+            <ol class="rx-list">
+              <li>Take unlimited cake twice daily.</li>
+              <li>Avoid irritating your brother... although we both know that's impossible.</li>
+              <li>Continue making people smile.</li>
+              <li>Never forget that your brother is always right. <span class="med-note">(This is medically
+                  proven.)</span></li>
+            </ol>
+            <p class="rx-side-effects">
+              <strong>Side effects may include:</strong> excessive laughing, cake addiction and tolerating your annoying
+              brother for another year.
+            </p>
+            <p class="rx-signoff">Happy Birthday, Doctor! ❤️</p>
+            <p class="rx-signature">— Adithyan B</p>
+          </div>
+
+          <div class="rx-footer">
+            <button type="button" id="claimCakeBtn" class="btn btn-primary">
+              Claim Official Cake Coupon 🎂
+            </button>
+            <div id="rxStamp" class="rx-stamp" aria-hidden="true">
+              <span>APPROVED</span>
+              <small>FAV BROTHER</small>
+            </div>
+          </div>
+
+          <div class="rx-fineprint-wrap">
+            <button type="button" id="finePrintBtn" class="fine-print-btn">*Read legally binding fine print</button>
+            <p id="finePrintText" class="fine-print-text" hidden>
+              Disclaimer: Brother is actually only right 99.9% of the time. The remaining 0.1% is classified under
+              sibling national security.
+            </p>
+          </div>
+        </article>
+
+        <!-- Final Punchline -->
+        <div class="final-punchline">
+          <div class="punchline-badge">END OF CONSULTATION. NOW GO EAT CAKE! 🎂</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made with way too much effort, pastel gradients &amp; sibling sarcasm for <strong>Dr. Anjali B's 27th
+          Birthday</strong> 🎀🦷</p>
+      <p class="footer-hint">Secret tip: try tapping the tiny tooth in the top bar 5 times.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       LIGHTBOX MODAL FOR MEMORY LANE PHOTOS
+  ====================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" data-close="lightbox"></div>
+    <div class="lightbox-dialog">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close photo viewer">✕</button>
+
+      <button type="button" id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+      <button type="button" id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+        <div id="lightboxFallback" class="photo-fallback" hidden>
+          <span>📸</span>
+          <p>Couldn't load this memory right now.</p>
+        </div>
+      </div>
+
+      <div class="lightbox-info">
+        <div class="lightbox-meta-row">
+          <span id="lightboxTag" class="lightbox-tag"></span>
+          <span id="lightboxCounter" class="lightbox-counter">1 / 14</span>
+        </div>
+        <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <button type="button" id="lightboxHeartBtn" class="btn btn-soft btn-sm lightbox-heart-btn">
+          ❤️ Love this one (<span id="lightboxHeartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="unlockModal" class="um" hidden>
+    <div class="um-card" role="dialog" aria-modal="true" aria-labelledby="umTitle">
+      <button type="button" id="umClose" class="um-close" aria-label="Close">✕</button>
+      <div id="umIcon" class="um-icon"></div>
+      <h3 id="umTitle"></h3>
+      <div id="umBody" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+
+</html>

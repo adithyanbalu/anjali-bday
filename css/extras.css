@@ -1,0 +1,11 @@
+.x{padding:48px 16px;text-align:center;max-width:560px;margin:auto}.x h2{font-family:var(--font-display);color:var(--ink);margin:0 0 14px}
+.x .btn{min-height:46px;margin:4px}.x canvas{max-width:100%;border-radius:var(--radius-md);display:block;margin:10px auto}
+.x-card{background:#fff;border-radius:var(--radius-md);box-shadow:var(--shadow-soft);padding:16px;color:var(--ink)}
+.x-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.x-s{position:relative;aspect-ratio:3/2;display:grid;place-items:center;padding:8px;font-weight:700;font-size:.85rem;overflow:hidden}
+.x-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.x-s canvas{position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:none;transition:opacity .5s}.x-s.done canvas{opacity:0;pointer-events:none}
+#xGame{touch-action:none;background:var(--lavender);width:300px}
+.x-pop{animation:xpop .5s var(--ease-spring)}@keyframes xpop{from{transform:scale(.7);opacity:0}}
+#xEnv{font-size:5rem;background:none;border:0;cursor:pointer}
+.x-mouth{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#e85b94;padding:18px;border-radius:40px}.x-mouth button{height:66px;font-size:1.8rem;background:#fff;border:0;border-radius:12px 12px 24px 24px;cursor:pointer;touch-action:manipulation}
